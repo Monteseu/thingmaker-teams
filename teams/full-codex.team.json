@@ -1,0 +1,60 @@
+{
+  "format": "thingmaker.teams",
+  "version": 3,
+  "teams": [
+    {
+      "name": "Full Codex",
+      "catalog": {
+        "id": "full-codex",
+        "version": "1.0.0",
+        "description": "All on Codex: a quick coder, an image and UI artist, and a reviewer.",
+        "author": "ThingMaker",
+        "tags": [
+          "starter"
+        ],
+        "minAppVersion": "2.2.0"
+      },
+      "orchestrator": {
+        "provider": "codex",
+        "model": "gpt-6.1-sol",
+        "effort": "high"
+      },
+      "combo": {
+        "workers": [
+          {
+            "name": "Quick Terra",
+            "provider": "codex",
+            "model": "gpt-6.1-terra",
+            "effort": "high",
+            "capabilities": [
+              "fast"
+            ],
+            "note": "Small, quick edits"
+          },
+          {
+            "name": "Quick Luna",
+            "provider": "codex",
+            "model": "gpt-6-luna",
+            "effort": "xhigh",
+            "capabilities": [
+              "image",
+              "ui"
+            ],
+            "note": "Images, icons and UI art"
+          },
+          {
+            "name": "Reviewer",
+            "provider": "codex",
+            "model": "gpt-6-astra",
+            "effort": "high",
+            "capabilities": [
+              "review"
+            ],
+            "note": "Checks another worker's result before it counts as done"
+          }
+        ],
+        "nativeSubagents": true
+      }
+    }
+  ]
+}

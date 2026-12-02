@@ -1,0 +1,8 @@
+{
+  "format": "thingmaker.catalog",
+  "version": 1,
+  "name": "ThingMaker teams",
+  "description": "Starter teams from ThingMaker. Add your own catalog under Teams to share teams with others.",
+  "maintainer": "Monteseu",
+  "allowsSkills": false
+}

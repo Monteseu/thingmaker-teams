@@ -1,0 +1,59 @@
+{
+  "format": "thingmaker.teams",
+  "version": 3,
+  "teams": [
+    {
+      "name": "Big Brain",
+      "catalog": {
+        "id": "big-brain",
+        "version": "1.0.0",
+        "description": "Claude leads; Codex models research, code and review, and a second Claude checks the work.",
+        "author": "ThingMaker",
+        "tags": [
+          "starter"
+        ],
+        "minAppVersion": "2.2.0"
+      },
+      "orchestrator": {
+        "provider": "claude",
+        "model": "opus",
+        "effort": "xhigh"
+      },
+      "combo": {
+        "workers": [
+          {
+            "name": "Astra",
+            "provider": "codex",
+            "model": "gpt-6-astra",
+            "effort": "xhigh",
+            "capabilities": [
+              "review"
+            ],
+            "note": "Heavy review and research work."
+          },
+          {
+            "name": "Coder",
+            "provider": "codex",
+            "model": "gpt-6.1-terra",
+            "effort": "xhigh",
+            "capabilities": [
+              "fast"
+            ],
+            "note": "Use when Claude usage is below 30% for coding"
+          },
+          {
+            "name": "Checker",
+            "provider": "claude",
+            "model": "fable",
+            "effort": "high",
+            "capabilities": [
+              "review"
+            ],
+            "note": "Checks another worker's result before it counts as done"
+          }
+        ],
+        "nativeSubagents": false
+      }
+    }
+  ]
+}

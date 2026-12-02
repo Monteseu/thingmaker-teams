@@ -1,0 +1,35 @@
+{
+  "format": "thingmaker.teams",
+  "version": 3,
+  "teams": [
+    {
+      "name": "Local",
+      "catalog": {
+        "id": "local",
+        "version": "1.0.0",
+        "description": "Free and private: a local model leads and a local helper reviews, all on this computer through Ollama.",
+        "author": "ThingMaker",
+        "tags": [
+          "starter"
+        ],
+        "minAppVersion": "2.2.0"
+      },
+      "orchestrator": {
+        "provider": "local"
+      },
+      "combo": {
+        "workers": [
+          {
+            "name": "Coder",
+            "provider": "local",
+            "capabilities": [
+              "review"
+            ],
+            "note": "Checks another worker's result before it counts as done"
+          }
+        ],
+        "nativeSubagents": false
+      }
+    }
+  ]
+}

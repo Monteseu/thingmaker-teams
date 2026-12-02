@@ -1,0 +1,50 @@
+{
+  "format": "thingmaker.teams",
+  "version": 3,
+  "teams": [
+    {
+      "name": "Opus 5.5 + Artist + Quick Sonnet",
+      "catalog": {
+        "id": "opus-5-5-artist-quick-sonnet",
+        "version": "1.0.0",
+        "description": "Claude Opus leads, a Codex artist makes images and UI art, and Sonnet does quick edits.",
+        "author": "ThingMaker",
+        "tags": [
+          "starter"
+        ],
+        "minAppVersion": "2.2.0"
+      },
+      "orchestrator": {
+        "provider": "claude",
+        "model": "opus",
+        "effort": "xhigh"
+      },
+      "combo": {
+        "workers": [
+          {
+            "name": "Luna Artist",
+            "provider": "codex",
+            "model": "gpt-6-luna",
+            "effort": "xhigh",
+            "capabilities": [
+              "image",
+              "ui"
+            ],
+            "note": "All image generation and editing: sprites, icons, UI art, backgrounds. Not for code."
+          },
+          {
+            "name": "Quick Sonnet",
+            "provider": "claude",
+            "model": "sonnet",
+            "effort": "high",
+            "capabilities": [
+              "fast"
+            ],
+            "note": "Mechanical, specified edits. Not for design decisions or anything that needs exploring."
+          }
+        ],
+        "nativeSubagents": true
+      }
+    }
+  ]
+}

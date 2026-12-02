@@ -1,0 +1,59 @@
+{
+  "format": "thingmaker.teams",
+  "version": 3,
+  "teams": [
+    {
+      "name": "PR Reviewer",
+      "catalog": {
+        "id": "pr-reviewer",
+        "version": "1.0.0",
+        "description": "Reviews a change from three sides: correctness, tests, and a devil's advocate.",
+        "author": "ThingMaker",
+        "tags": [
+          "starter"
+        ],
+        "minAppVersion": "2.2.0"
+      },
+      "orchestrator": {
+        "provider": "claude",
+        "model": "fable",
+        "effort": "xhigh"
+      },
+      "combo": {
+        "workers": [
+          {
+            "name": "correctness",
+            "provider": "codex",
+            "model": "gpt-6-astra",
+            "effort": "xhigh",
+            "capabilities": [
+              "review"
+            ],
+            "note": "Looks for bugs: wrong logic, missed edge cases, broken contracts between parts."
+          },
+          {
+            "name": "tests",
+            "provider": "claude",
+            "model": "opus",
+            "effort": "xhigh",
+            "capabilities": [
+              "review"
+            ],
+            "note": "Checks the change is tested, and that the tests would fail if it broke."
+          },
+          {
+            "name": "devils-advocate",
+            "provider": "codex",
+            "model": "gpt-6.1-sol",
+            "effort": "xhigh",
+            "capabilities": [
+              "review"
+            ],
+            "note": "Argues against the change: risks, simpler alternatives, what could go wrong in use."
+          }
+        ],
+        "nativeSubagents": false
+      }
+    }
+  ]
+}
